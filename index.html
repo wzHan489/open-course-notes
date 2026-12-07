@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一门面向所有人的开放课程笔记，帮助你理解学习、记忆、练习与迁移。">
+  <meta name="theme-color" content="#f4efe4">
+  <title>开放课程笔记｜学习科学</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="开放课程笔记首页">
+      <span class="brand-mark" aria-hidden="true">学</span>
+      <span>
+        <strong>开放课程笔记</strong>
+        <small>LEA 101 · 学习科学</small>
+      </span>
+    </a>
+
+    <nav class="header-actions" aria-label="页面工具">
+      <button class="icon-button" id="search-toggle" type="button" aria-label="搜索笔记" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-4-4"></path>
+        </svg>
+      </button>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="切换深浅色模式">
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
+        </svg>
+      </button>
+      <button class="outline-button print-button" type="button" onclick="window.print()">打印</button>
+    </nav>
+  </header>
+
+  <div class="search-panel" id="search-panel" hidden>
+    <label for="search-input">搜索概念、例子或章节</label>
+    <div class="search-row">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-4-4"></path>
+      </svg>
+      <input id="search-input" type="search" placeholder="例如：间隔复习、反馈、迁移…" autocomplete="off">
+      <span class="search-count" id="search-count" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> 公开课程 · 随时阅读</div>
+        <h1>把知识变成<br><em>可复用的行动</em></h1>
+        <p>一份关于学习、记忆、练习与迁移的开放笔记。没有登录墙，没有多余步骤，打开就能读。</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#chapter-1">
+            开始阅读
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+          <a class="text-link" href="#note-studio">记录课堂笔记</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="课程学习路径示意图">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="hero-card card-main">
+          <span class="card-kicker">今日学习路径</span>
+          <div class="path-line">
+            <span class="path-dot is-done">1</span>
+            <div>
+              <strong>编码</strong>
+              <small>用自己的话解释</small>
+            </div>
+          </div>
+          <div class="path-line">
+            <span class="path-dot is-active">2</span>
+            <div>
+              <strong>提取</strong>
+              <small>合上资料回想</small>
+            </div>
+          </div>
+          <div class="path-line">
+            <span class="path-dot">3</span>
+            <div>
+              <strong>迁移</strong>
+              <small>换一个场景使用</small>
+            </div>
+          </div>
+        </div>
+        <div class="hero-card card-note">
+          <span aria-hidden="true">“</span>
+          <p>真正的理解，<br>是你能重新讲出来。</p>
+        </div>
+        <div class="hero-stamp">OPEN<br>NOTES</div>
+      </div>
+    </section>
+
+    <section class="course-strip" aria-label="课程信息">
+      <div><strong id="chapter-total">04</strong><span>核心章节</span></div>
+      <div><strong>16</strong><span>关键概念</span></div>
+      <div><strong>约 35</strong><span>分钟读完</span></div>
+      <div><strong>0</strong><span>登录门槛</span></div>
+    </section>
+
+    <section class="note-studio" id="note-studio" aria-labelledby="note-studio-title">
+      <div class="studio-intro">
+        <div>
+          <div class="eyebrow"><span></span> CLASS NOTES · 随时记录</div>
+          <h2 id="note-studio-title">课堂速记</h2>
+          <p>把课堂上的关键词、老师强调的内容和你的疑问及时记下来。草稿会自动保存，你也能把笔记导出成 Markdown 文件备份。</p>
+        </div>
+        <div class="studio-count">
+          <strong id="student-note-count">0</strong>
+          <span>篇课堂笔记</span>
+        </div>
+      </div>
+
+      <div class="studio-shell">
+        <form class="note-editor" id="note-form">
+          <div class="editor-heading">
+            <div>
+              <span id="editor-mode">新建笔记</span>
+              <small>所有内容仅保存在当前浏览器</small>
+            </div>
+            <span class="autosave-state" id="draft-state" aria-live="polite">等待输入</span>
+          </div>
+
+          <label class="field">
+            <span>笔记标题 <b>必填</b></span>
+            <input id="note-title" name="title" type="text" maxlength="80" placeholder="例如：记忆的编码与巩固" required>
+          </label>
+
+          <div class="editor-meta">
+            <label class="field">
+              <span>课程名称</span>
+              <input id="note-course" name="course" type="text" maxlength="50" placeholder="例如：学习科学">
+            </label>
+            <label class="field">
+              <span>课堂日期</span>
+              <input id="note-date" name="date" type="date">
+            </label>
+          </div>
+
+          <label class="field field-content">
+            <span>笔记内容</span>
+            <textarea id="note-content" name="content" rows="9" placeholder="记录课堂要点、例子、老师的补充说明，以及你还没想明白的问题……"></textarea>
+          </label>
+
+          <label class="field">
+            <span>标签</span>
+            <input id="note-tags" name="tags" type="text" maxlength="100" placeholder="用逗号分隔，例如：重点, 待复习">
+          </label>
+
+          <div class="editor-actions">
+            <button class="primary-button" id="save-note" type="submit">
+              <span id="save-note-label">保存笔记</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"></path></svg>
+            </button>
+            <button class="ghost-button" id="clear-editor" type="button">清空输入</button>
+            <span class="form-message" id="note-form-message" aria-live="polite"></span>
+          </div>
+        </form>
+
+        <div class="note-library">
+          <div class="library-heading">
+            <div>
+              <span>NOTES LIBRARY</span>
+              <h3>我的笔记</h3>
+            </div>
+            <button class="icon-button library-import" id="import-notes" type="button" aria-label="导入笔记备份" title="导入笔记备份">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12M7 10l5 5 5-5"></path>
+                <path d="M5 21h14"></path>
+              </svg>
+            </button>
+            <input id="note-import-file" type="file" accept=".json,application/json" hidden>
+          </div>
+
+          <label class="library-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
+            <input id="note-library-search" type="search" placeholder="搜索标题、内容或标签">
+          </label>
+
+          <div class="note-list" id="note-list" aria-live="polite"></div>
+
+          <div class="library-empty" id="library-empty">
+            <span aria-hidden="true">✎</span>
+            <strong>还没有课堂笔记</strong>
+            <p>写下第一篇课堂记录，它会自动保存在这里。</p>
+          </div>
+
+          <div class="library-footer">
+            <span id="library-summary">暂无笔记</span>
+            <button class="text-button" id="export-all-notes" type="button" disabled>导出全部备份</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="privacy-strip">
+        <span aria-hidden="true">⌂</span>
+        <p><strong>本地保存，公开浏览。</strong> 每位访问者的课堂笔记只保存在自己的浏览器里。更换设备或清除浏览器数据前，请先导出备份。</p>
+      </div>
+    </section>
+
+    <div class="content-shell">
+      <aside class="sidebar">
+        <div class="progress-card">
+          <div class="progress-heading">
+            <span>阅读进度</span>
+            <strong id="progress-label">0%</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <span id="progress-bar"></span>
+          </div>
+          <p>用“已掌握”标记你的阅读状态，进度只保存在你的浏览器中。</p>
+        </div>
+
+        <nav class="chapter-nav" aria-label="章节导航">
+          <span class="nav-label">课程目录</span>
+          <a href="#note-studio" class="chapter-link"><span>✎</span>课堂速记</a>
+          <a href="#chapter-1" class="chapter-link is-active"><span>01</span>学习如何发生</a>
+          <a href="#chapter-2" class="chapter-link"><span>02</span>记忆与遗忘</a>
+          <a href="#chapter-3" class="chapter-link"><span>03</span>刻意练习</a>
+          <a href="#chapter-4" class="chapter-link"><span>04</span>迁移与应用</a>
+          <a href="#review" class="chapter-link"><span>✓</span>复习清单</a>
+        </nav>
+
+        <div class="license-note">
+          <span aria-hidden="true">↗</span>
+          <p>公开访问<br><strong>无需注册或登录</strong></p>
+        </div>
+      </aside>
+
+      <article class="notes" aria-label="课程正文">
+        <div class="empty-state" id="empty-state" hidden>
+          <strong>没有找到相关笔记</strong>
+          <p>换一个关键词试试，例如“反馈”或“间隔”。</p>
+        </div>
+
+        <section class="chapter" id="chapter-1" data-search="学习 编码 理解 解释 主动回忆 提取 连接 例子 概念">
+          <div class="chapter-heading">
+            <div>
+              <span class="chapter-number">01</span>
+              <p class="chapter-label">CHAPTER ONE</p>
+            </div>
+            <button class="complete-button" type="button" data-chapter="chapter-1" aria-pressed="false">
+              <span aria-hidden="true">✓</span><span class="button-label">标记已掌握</span>
+            </button>
+          </div>
+          <h2>学习如何发生</h2>
+          <p class="lead">“看懂了”不等于“学会了”。有效学习发生在你主动加工信息、并且能从记忆中重新提取它的时候。</p>
+
+          <div class="concept-grid">
+            <div class="concept-card">
+              <span class="concept-tag">核心概念</span>
+              <h3>生成效应</h3>
+              <p>由自己组织、解释或创造的信息，比直接阅读现成答案更容易被记住。</p>
+            </div>
+            <div class="concept-card accent-card">
+              <span class="concept-tag">实践动作</span>
+              <h3>用自己的话重写</h3>
+              <p>读完一段内容后，合上资料，用 3 句话说明它是什么、为什么重要、如何使用。</p>
+            </div>
+          </div>
+
+          <blockquote>
+            <p>不要问“我有没有看过”，要问“我能不能在没有提示时讲出来”。</p>
+          </blockquote>
+
+          <div class="checkpoint">
+            <div class="checkpoint-title">
+              <span>快速自测</span>
+              <small>先作答，再展开答案</small>
+            </div>
+            <details>
+              <summary>为什么重复阅读容易带来“熟悉错觉”？</summary>
+              <p>因为材料反复出现会让阅读更流畅，但流畅感并不等于你能独立提取。主动回想才能检验记忆是否真正形成。</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="chapter" id="chapter-2" data-search="记忆 遗忘 间隔效应 复习 编码 巩固 提取 遗忘曲线">
+          <div class="chapter-heading">
+            <div>
+              <span class="chapter-number">02</span>
+              <p class="chapter-label">CHAPTER TWO</p>
+            </div>
+            <button class="complete-button" type="button" data-chapter="chapter-2" aria-pressed="false">
+              <span aria-hidden="true">✓</span><span class="button-label">标记已掌握</span>
+            </button>
+          </div>
+          <h2>记忆与遗忘</h2>
+          <p class="lead">遗忘不是失败，而是大脑在筛选信息。复习的关键，是在记忆快要变弱时重新提取，而不是一直舒适地重看。</p>
+
+          <div class="timeline">
+            <div>
+              <span>第 1 天</span>
+              <strong>初次编码</strong>
+              <p>理解含义，与已有知识建立明确连接。</p>
+            </div>
+            <div>
+              <span>第 2 天</span>
+              <strong>第一次提取</strong>
+              <p>不看资料，写下你还记得的内容。</p>
+            </div>
+            <div>
+              <span>第 7 天</span>
+              <strong>间隔复习</strong>
+              <p>补上遗漏，再用新例子复述。</p>
+            </div>
+            <div>
+              <span>第 30 天</span>
+              <strong>跨场景回忆</strong>
+              <p>把概念放进另一个问题里使用。</p>
+            </div>
+          </div>
+
+          <div class="note-callout">
+            <span class="callout-icon" aria-hidden="true">03</span>
+            <div>
+              <strong>三次复习，胜过一次长时间重读</strong>
+              <p>把复习分散到不同日期，让每次提取都有一点难度。适度困难会促进长期记忆。</p>
+            </div>
+          </div>
+
+          <div class="checkpoint">
+            <div class="checkpoint-title">
+              <span>快速自测</span>
+              <small>先作答，再展开答案</small>
+            </div>
+            <details>
+              <summary>什么时候最适合复习？</summary>
+              <p>不是刚看完、记忆最牢固的时候，而是感觉有些模糊但仍能努力想起来的时候。</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="chapter" id="chapter-3" data-search="练习 刻意练习 反馈 错误 目标 分解 重复 学习区 舒适区">
+          <div class="chapter-heading">
+            <div>
+              <span class="chapter-number">03</span>
+              <p class="chapter-label">CHAPTER THREE</p>
+            </div>
+            <button class="complete-button" type="button" data-chapter="chapter-3" aria-pressed="false">
+              <span aria-hidden="true">✓</span><span class="button-label">标记已掌握</span>
+            </button>
+          </div>
+          <h2>刻意练习</h2>
+          <p class="lead">练习不是简单重复，而是针对一个具体弱点，获得及时反馈，再调整下一次行动。</p>
+
+          <div class="practice-loop" aria-label="刻意练习循环">
+            <div><span>01</span><strong>选择弱点</strong><small>目标具体到可观察</small></div>
+            <i aria-hidden="true">→</i>
+            <div><span>02</span><strong>专注尝试</strong><small>一次只改进一点</small></div>
+            <i aria-hidden="true">→</i>
+            <div><span>03</span><strong>获取反馈</strong><small>对照标准找差距</small></div>
+            <i aria-hidden="true">→</i>
+            <div><span>04</span><strong>调整重来</strong><small>修正后再试一次</small></div>
+          </div>
+
+          <div class="two-column-notes">
+            <div>
+              <span class="minor-label">有效反馈</span>
+              <p>指出“哪里不对、为什么不对、下一步怎么改”，而不只是一句“做得好”或“做错了”。</p>
+            </div>
+            <div>
+              <span class="minor-label">错误的价值</span>
+              <p>错误暴露了当前理解的边界。记录错误类型，比单纯增加练习次数更有价值。</p>
+            </div>
+          </div>
+
+          <div class="checkpoint">
+            <div class="checkpoint-title">
+              <span>快速自测</span>
+              <small>先作答，再展开答案</small>
+            </div>
+            <details>
+              <summary>为什么“练习 100 道相似题”不一定有效？</summary>
+              <p>如果题目没有针对弱点，也没有反馈与调整，重复只会提高熟练感，未必改善能力。</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="chapter" id="chapter-4" data-search="迁移 应用 情境 变式 真实问题 例子 原理">
+          <div class="chapter-heading">
+            <div>
+              <span class="chapter-number">04</span>
+              <p class="chapter-label">CHAPTER FOUR</p>
+            </div>
+            <button class="complete-button" type="button" data-chapter="chapter-4" aria-pressed="false">
+              <span aria-hidden="true">✓</span><span class="button-label">标记已掌握</span>
+            </button>
+          </div>
+          <h2>迁移与应用</h2>
+          <p class="lead">学习的终点不是记住例题，而是在新情境里识别问题结构，并选择合适的知识。</p>
+
+          <div class="transfer-table">
+            <div class="transfer-row transfer-head">
+              <span>层次</span><span>问题</span><span>行动</span>
+            </div>
+            <div class="transfer-row">
+              <span><strong>复述</strong></span>
+              <span>我能否原样说出？</span>
+              <span>用自己的话解释</span>
+            </div>
+            <div class="transfer-row">
+              <span><strong>辨认</strong></span>
+              <span>我能否在另一题里认出？</span>
+              <span>做变式练习</span>
+            </div>
+            <div class="transfer-row">
+              <span><strong>迁移</strong></span>
+              <span>我能否在新场景使用？</span>
+              <span>解决真实问题</span>
+            </div>
+          </div>
+
+          <div class="final-question">
+            <span>留下一个问题</span>
+            <h3>这周你会把哪个概念，用在一个从未练习过的场景里？</h3>
+            <p>写下具体场景，而不只是“以后多用”。可执行的迁移，需要一个真实的时间、对象和任务。</p>
+          </div>
+        </section>
+
+        <section class="review-section" id="review" data-search="复习清单 总结 检查 间隔 提取 练习 迁移">
+          <div class="review-heading">
+            <div>
+              <span class="chapter-number">✓</span>
+              <p class="chapter-label">WEEKLY REVIEW</p>
+            </div>
+            <span class="review-badge">可打印</span>
+          </div>
+          <h2>每周复习清单</h2>
+          <p class="lead">不必一次完成全部。选择两三项，把它们变成具体的下一步。</p>
+          <div class="checklist">
+            <label><input type="checkbox"><span>合上笔记，用 3 分钟写下本周最重要的概念。</span></label>
+            <label><input type="checkbox"><span>找出一道做错的题，写出错误发生在哪一步。</span></label>
+            <label><input type="checkbox"><span>为“间隔复习”设置下一次日期，而不是只写“以后”。</span></label>
+            <label><input type="checkbox"><span>把一个概念讲给不熟悉它的人听，并记录对方的问题。</span></label>
+            <label><input type="checkbox"><span>设计一个换场景的小任务，检验知识能否迁移。</span></label>
+          </div>
+        </section>
+
+        <footer class="notes-footer">
+          <span>开放课程笔记</span>
+          <p>本页面是静态公开网页，所有阅读进度与勾选状态仅保存在访问者自己的浏览器中。</p>
+          <a href="#top">回到顶部 ↑</a>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="回到顶部">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
